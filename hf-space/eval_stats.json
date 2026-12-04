@@ -1,0 +1,186 @@
+{
+  "total_dataset": 9081,
+  "class_distribution": [
+    {
+      "class_name": "daun bakteri",
+      "display_name": "Daun Bakteri",
+      "count": 4901,
+      "train": 3430,
+      "val": 735,
+      "test": 736
+    },
+    {
+      "class_name": "daun bercak",
+      "display_name": "Daun Bercak",
+      "count": 1801,
+      "train": 1261,
+      "val": 270,
+      "test": 270
+    },
+    {
+      "class_name": "daun kering kurang nutrisi",
+      "display_name": "Daun Kering Kurang Nutrisi",
+      "count": 444,
+      "train": 311,
+      "val": 66,
+      "test": 67
+    },
+    {
+      "class_name": "daun keriting",
+      "display_name": "Daun Keriting",
+      "count": 423,
+      "train": 296,
+      "val": 64,
+      "test": 63
+    },
+    {
+      "class_name": "daun kutu kebul",
+      "display_name": "Daun Kutu Kebul",
+      "count": 90,
+      "train": 63,
+      "val": 14,
+      "test": 13
+    },
+    {
+      "class_name": "daun sehat",
+      "display_name": "Daun Sehat",
+      "count": 1422,
+      "train": 995,
+      "val": 213,
+      "test": 214
+    }
+  ],
+  "model_performance": {
+    "accuracy": 99.41305942773295,
+    "loss": 0.02852642349898815,
+    "train_loss": 0.012968258932232857,
+    "val_loss": 0.02471303939819336,
+    "macro_precision": 98.2802017008322,
+    "macro_recall": 97.12754077570209,
+    "macro_f1": 97.68035930938267,
+    "weighted_precision": 99.4072441102697,
+    "weighted_recall": 99.41305942773295,
+    "weighted_f1": 99.40878189409868,
+    "per_class": [
+      {
+        "class_name": "daun bakteri",
+        "display_name": "Daun Bakteri",
+        "precision": 99.59294436906377,
+        "recall": 99.72826086956522,
+        "f1_score": 99.66055668703326,
+        "support": 736
+      },
+      {
+        "class_name": "daun bercak",
+        "display_name": "Daun Bercak",
+        "precision": 98.88888888888889,
+        "recall": 98.88888888888889,
+        "f1_score": 98.88888888888889,
+        "support": 270
+      },
+      {
+        "class_name": "daun kering kurang nutrisi",
+        "display_name": "Daun Kering Kurang Nutrisi",
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1_score": 100.0,
+        "support": 67
+      },
+      {
+        "class_name": "daun keriting",
+        "display_name": "Daun Keriting",
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1_score": 100.0,
+        "support": 63
+      },
+      {
+        "class_name": "daun kutu kebul",
+        "display_name": "Daun Kutu Kebul",
+        "precision": 91.66666666666666,
+        "recall": 84.61538461538461,
+        "f1_score": 88.0,
+        "support": 13
+      },
+      {
+        "class_name": "daun sehat",
+        "display_name": "Daun Sehat",
+        "precision": 99.53271028037383,
+        "recall": 99.53271028037383,
+        "f1_score": 99.53271028037383,
+        "support": 214
+      }
+    ],
+    "confusion_matrix": [
+      [
+        734,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        267,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        67,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        63,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        11,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        213
+      ]
+    ],
+    "classes": [
+      "daun bakteri",
+      "daun bercak",
+      "daun kering kurang nutrisi",
+      "daun keriting",
+      "daun kutu kebul",
+      "daun sehat"
+    ],
+    "model_info": {
+      "architecture": "MobileNetV2 (alpha=0.35)",
+      "mode": "transfer",
+      "img_size": [
+        96,
+        96
+      ],
+      "total_train": 6356,
+      "total_val": 1362,
+      "total_test": 1363,
+      "epochs_trained": 22,
+      "best_val_accuracy": 99.26578402519226
+    }
+  }
+}
