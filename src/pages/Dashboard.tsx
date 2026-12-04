@@ -23,7 +23,7 @@ import {
 } from 'recharts';
 import { StatCard } from '../components/StatCard';
 import { StatusBadge } from '../components/StatusBadge';
-import type { DashboardStatsResponse, HealthResponse, PageKey } from '../types';
+import { HIDDEN_PAGES, type DashboardStatsResponse, type HealthResponse, type PageKey } from '../types';
 
 interface DashboardPageProps {
   stats: DashboardStatsResponse | null;
@@ -264,13 +264,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         <div className="lg:col-span-7 bg-white border border-[#E0E8E2] rounded-2xl p-5 shadow-card">
           <div className="flex items-center justify-between gap-2 mb-4">
             <h2 className="text-[15px] font-bold text-[#17251D]">Aktivitas Deteksi Terbaru</h2>
-            <button
-              type="button"
-              onClick={() => onNavigate('history')}
-              className="text-xs font-semibold text-[#168A4B] hover:text-[#155B38]"
-            >
-              Lihat Semua →
-            </button>
+            {!HIDDEN_PAGES.includes('history') && (
+              <button
+                type="button"
+                onClick={() => onNavigate('history')}
+                className="text-xs font-semibold text-[#168A4B] hover:text-[#155B38]"
+              >
+                Lihat Semua →
+              </button>
+            )}
           </div>
 
           {!stats || stats.recent_activity.length === 0 ? (

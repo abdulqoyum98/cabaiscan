@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Menu, Search, WifiOff } from 'lucide-react';
-import type { DiseaseInfo, HealthResponse, HistoryItem, PageKey } from '../types';
+import { HIDDEN_PAGES, type DiseaseInfo, type HealthResponse, type HistoryItem, type PageKey } from '../types';
 
 interface HeaderProps {
   activePage: PageKey;
@@ -58,10 +58,13 @@ export const Header: React.FC<HeaderProps> = ({
   const quickResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return { history: [], diseases: [] };
+    const historyHidden = HIDDEN_PAGES.includes('history');
     return {
-      history: historyItems
-        .filter((item) => `${item.nama} ${item.hasil}`.toLowerCase().includes(q))
-        .slice(0, 4),
+      history: historyHidden
+        ? []
+        : historyItems
+            .filter((item) => `${item.nama} ${item.hasil}`.toLowerCase().includes(q))
+            .slice(0, 4),
       diseases: knowledgeBase
         .filter((d) =>
           `${d.label} ${d.penyebab} ${d.gejala}`.toLowerCase().includes(q),

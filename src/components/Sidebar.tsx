@@ -9,7 +9,7 @@ import {
   Settings,
   X,
 } from 'lucide-react';
-import type { HealthResponse, PageKey } from '../types';
+import { HIDDEN_PAGES, type HealthResponse, type PageKey } from '../types';
 
 interface SidebarProps {
   activePage: PageKey;
@@ -71,7 +71,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Navigation Menu */}
         <nav className="px-3 py-4 space-y-1.5" aria-label="Menu Utama">
-          {MENU_ITEMS.map((item) => {
+          {MENU_ITEMS.filter((item) => !HIDDEN_PAGES.includes(item.key)).map((item) => {
             const isActive = activePage === item.key;
             return (
               <button

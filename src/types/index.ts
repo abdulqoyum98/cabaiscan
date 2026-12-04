@@ -6,6 +6,8 @@ export type PageKey =
   | 'about'
   | 'settings';
 
+export const HIDDEN_PAGES: readonly PageKey[] = ['history', 'about'];
+
 export type StepStatus = 'waiting' | 'processing' | 'done' | 'failed';
 
 export interface DetectionStepsState {
