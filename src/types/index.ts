@@ -6,7 +6,7 @@ export type PageKey =
   | 'about'
   | 'settings';
 
-export const HIDDEN_PAGES: readonly PageKey[] = ['history', 'about'];
+export const HIDDEN_PAGES: readonly PageKey[] = [];
 
 export type StepStatus = 'waiting' | 'processing' | 'done' | 'failed';
 
