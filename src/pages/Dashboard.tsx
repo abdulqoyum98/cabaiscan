@@ -59,13 +59,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onNavigate('settings')}
-              className="px-3.5 py-2 rounded-xl border border-[#E0E8E2] text-xs font-semibold text-[#17251D] hover:bg-[#F1F5F2]"
-            >
-              Atur URL API
-            </button>
+            {!HIDDEN_PAGES.includes('settings') && (
+              <button
+                type="button"
+                onClick={() => onNavigate('settings')}
+                className="px-3.5 py-2 rounded-xl border border-[#E0E8E2] text-xs font-semibold text-[#17251D] hover:bg-[#F1F5F2]"
+              >
+                Atur URL API
+              </button>
+            )}
             <button
               type="button"
               onClick={onRefresh}

@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { HIDDEN_PAGES } from '../types';
 import {
   AlertCircle,
   Camera,
@@ -172,8 +173,17 @@ export const UploadCard: React.FC<UploadCardProps> = ({
           <div className="mt-3 flex items-start gap-2 rounded-xl bg-[#FEF6E6] border border-[#FDE2A7] px-3.5 py-2.5 text-xs text-[#92400E]">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#D97706]" />
             <span>
-              Backend Google Colab belum terhubung. Atur URL API di menu <b>Pengaturan</b> atau{' '}
-              <code>VITE_API_BASE_URL</code> sebelum menganalisis.
+              {HIDDEN_PAGES.includes('settings') ? (
+                <>
+                  Backend Google Colab belum terhubung. Pastikan server FastAPI di Google Colab
+                  sedang aktif sebelum menganalisis.
+                </>
+              ) : (
+                <>
+                  Backend Google Colab belum terhubung. Atur URL API di menu <b>Pengaturan</b>{' '}
+                  atau <code>VITE_API_BASE_URL</code> sebelum menganalisis.
+                </>
+              )}
             </span>
           </div>
         )}
