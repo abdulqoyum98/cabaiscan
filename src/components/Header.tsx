@@ -236,9 +236,6 @@ export const Header: React.FC<HeaderProps> = ({
               ) : (
                 <WifiOff className="w-3.5 h-3.5" />
               )}
-              <span className="hidden sm:inline">
-                {healthLoading ? 'Memeriksa...' : health ? 'AI Aktif' : 'Terputus'}
-              </span>
             </button>
 
             {statusOpen && (
