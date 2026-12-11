@@ -325,7 +325,7 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      <Footer onNavigate={handleNavigate} health={health} />
+      <Footer />
     </div>
   );
 };
