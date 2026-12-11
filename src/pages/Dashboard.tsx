@@ -89,12 +89,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-base text-[#5F7066] leading-relaxed max-w-xl">
-                Unggah gambar daun cabai, dan biarkan AI kami memvalidasi objek dengan{' '}
-                <b>CLIP Zero-Shot</b> serta mendeteksi penyakitnya secara otomatis menggunakan{' '}
-                <b>CNN MobileNetV2</b>.
-              </p>
-
               <div className="pt-2 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
@@ -294,11 +288,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           {disease.id}
                         </span>
                         <span
-                          className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
-                            isHealthy
+                          className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${isHealthy
                               ? 'bg-[#E9F6EE] text-[#168A4B]'
                               : 'bg-[#FDECEC] text-[#D92F35]'
-                          }`}
+                            }`}
                         >
                           {isHealthy ? 'Sehat' : 'Penyakit / Hama'}
                         </span>
