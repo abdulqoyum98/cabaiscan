@@ -27,14 +27,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, health }) => {
             <div className="w-10 h-10 rounded-full bg-[#19A65A] flex items-center justify-center shadow-sm ring-2 ring-white/20 shrink-0 group-hover:scale-105 transition-transform">
               <Leaf className="w-5 h-5 text-white" />
             </div>
-            <div>
+            {/* <div>
               <div className="text-[17px] font-extrabold tracking-tight text-white">
                 CabaiScan
               </div>
               <div className="text-[11px] text-[#C2E3CE]">
                 Deteksi Penyakit Daun Cabai
               </div>
-            </div>
+            </div> */}
           </button>
 
           {/* Navigation Links */}
