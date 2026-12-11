@@ -38,7 +38,7 @@ const NAV_ITEMS: { key: PageKey; label: string; icon: React.ReactNode }[] = [
   { key: 'detection', label: 'Deteksi Penyakit', icon: <ScanSearch className="w-4 h-4" /> },
   { key: 'history', label: 'Riwayat Deteksi', icon: <History className="w-4 h-4" /> },
   { key: 'knowledge', label: 'Basis Pengetahuan', icon: <BookOpen className="w-4 h-4" /> },
-  { key: 'about', label: 'About', icon: <Info className="w-4 h-4" /> },
+  { key: 'about', label: 'Tentang Kami', icon: <Info className="w-4 h-4" /> },
   { key: 'settings', label: 'Pengaturan', icon: <Settings className="w-4 h-4" /> },
 ];
 
