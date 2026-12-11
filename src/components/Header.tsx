@@ -275,14 +275,6 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
-          {/* Admin Pill (mirrors dark green pill in top-right of reference) */}
-          <div className="hidden sm:flex items-center gap-2 h-9 pl-1.5 pr-3.5 rounded-full bg-[#155B38] text-white shadow-sm">
-            <div className="w-6 h-6 rounded-full bg-[#19A65A] text-white font-bold text-[10px] flex items-center justify-center">
-              AD
-            </div>
-            <span className="text-xs font-semibold">Petani Cabai</span>
-          </div>
-
           {/* Mobile Menu Button */}
           <button
             type="button"
