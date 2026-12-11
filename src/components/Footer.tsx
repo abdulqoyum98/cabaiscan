@@ -8,11 +8,7 @@ interface FooterProps {
 }
 
 const FOOTER_LINKS: { key: PageKey; label: string }[] = [
-  { key: 'dashboard', label: 'Beranda' },
-  { key: 'detection', label: 'Deteksi Penyakit' },
-  { key: 'history', label: 'Riwayat Deteksi' },
-  { key: 'knowledge', label: 'Basis Pengetahuan' },
-  { key: 'about', label: 'About' },
+
 ];
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, health }) => {
