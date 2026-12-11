@@ -50,7 +50,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
       {/* Left: API & Model Status */}
       <div className="lg:col-span-7 space-y-5">
-        <div className="bg-white border border-[#E0E8E2] rounded-2xl p-5 shadow-card">
+        <div className="bg-white border border-[#E2ECE5] rounded-3xl p-5 sm:p-6 shadow-card">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-2">
               <Server className="w-4 h-4 text-[#168A4B]" />
@@ -94,7 +94,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <div className="flex flex-wrap gap-2.5 pt-1">
               <button
                 type="submit"
-                className="h-9 px-4 rounded-xl bg-[#168A4B] hover:bg-[#155B38] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                className="h-10 px-5 rounded-full bg-[#168A4B] hover:bg-[#155B38] text-white text-xs font-semibold inline-flex items-center gap-1.5"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>Simpan &amp; Uji Koneksi</span>
@@ -103,7 +103,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                 type="button"
                 onClick={onRefreshConnection}
                 disabled={healthLoading}
-                className="h-9 px-4 rounded-xl border border-[#E0E8E2] bg-white hover:bg-[#F1F5F2] text-xs font-semibold text-[#17251D] inline-flex items-center gap-1.5"
+                className="h-10 px-4 rounded-full border border-[#E0E8E2] bg-white hover:bg-[#F4FBF6] text-xs font-semibold text-[#17251D] inline-flex items-center gap-1.5"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${healthLoading ? 'animate-spin' : ''}`} />
                 <span>Uji Ulang</span>
@@ -111,7 +111,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               <button
                 type="button"
                 onClick={handleResetApiUrl}
-                className="h-9 px-3.5 rounded-xl border border-[#E0E8E2] bg-white hover:bg-[#F1F5F2] text-xs font-medium text-[#78847D] inline-flex items-center gap-1.5"
+                className="h-10 px-4 rounded-full border border-[#E0E8E2] bg-white hover:bg-[#F4FBF6] text-xs font-medium text-[#78847D] inline-flex items-center gap-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset Env</span>

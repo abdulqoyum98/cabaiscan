@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
+import { Footer } from './components/Footer';
 import { DetectionPage } from './pages/Detection';
 import { DashboardPage } from './pages/Dashboard';
 import { HistoryPage } from './pages/History';
@@ -35,7 +35,6 @@ const INITIAL_STEPS: DetectionStepsState = {
 
 export const App: React.FC = () => {
   const [activePage, setActivePage] = useState<PageKey>('dashboard');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [globalSearch, setGlobalSearch] = useState('');
 
   // Backend status & data states
@@ -67,6 +66,11 @@ export const App: React.FC = () => {
     showClipDetails: true,
     autoRefreshHealth: true,
   });
+
+  const handleNavigate = useCallback((page: PageKey) => {
+    setActivePage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const loadHealth = useCallback(async () => {
     setHealthLoading(true);
@@ -112,7 +116,7 @@ export const App: React.FC = () => {
       await loadStatsAndHistory();
     } else {
       setStatsError(
-        'Backend Google Colab belum terhubung. Atur VITE_API_BASE_URL atau URL API di Pengaturan.',
+        'Backend Google Colab belum terhubung. Pastikan server FastAPI di Google Colab aktif.',
       );
       setHistoryError(
         'Backend Google Colab belum terhubung. Riwayat tidak dapat dimuat.',
@@ -209,7 +213,6 @@ export const App: React.FC = () => {
         });
       }
 
-      // Refresh live dashboard stats & history from backend
       loadStatsAndHistory();
     } catch (err) {
       setPredictError(extractApiError(err));
@@ -240,94 +243,89 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex bg-[#F1F5F2] text-[#17251D] overflow-x-hidden">
-      <Sidebar
+    <div className="min-h-screen flex flex-col bg-white text-[#12231A] overflow-x-hidden">
+      <Header
         activePage={activePage}
-        onNavigate={setActivePage}
+        onNavigate={handleNavigate}
+        searchQuery={globalSearch}
+        onSearchChange={setGlobalSearch}
+        historyItems={historyItems}
+        knowledgeBase={stats?.knowledge_base ?? []}
         health={health}
         healthLoading={healthLoading}
-        mobileOpen={mobileMenuOpen}
-        onCloseMobile={() => setMobileMenuOpen(false)}
+        onSelectHistoryItem={(item) => setSelectedHistoryId(item.id)}
       />
 
-      <div className="flex-1 min-w-0 flex flex-col">
-        <Header
-          activePage={activePage}
-          onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          searchQuery={globalSearch}
-          onSearchChange={setGlobalSearch}
-          onNavigate={setActivePage}
-          historyItems={historyItems}
-          knowledgeBase={stats?.knowledge_base ?? []}
-          health={health}
-          onSelectHistoryItem={(item) => setSelectedHistoryId(item.id)}
-        />
+      <main key={activePage} className="flex-1 animate-page-enter">
+        {activePage === 'dashboard' && (
+          <DashboardPage
+            stats={stats}
+            health={health}
+            loading={statsLoading}
+            error={statsError}
+            onRefresh={refreshAll}
+            onNavigate={handleNavigate}
+          />
+        )}
 
-        <main key={activePage} className="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto animate-page-enter">
-          {activePage === 'detection' && (
-            <DetectionPage
-              selectedFile={selectedFile}
-              previewUrl={previewUrl}
-              isAnalyzing={isAnalyzing}
-              steps={steps}
-              result={predictResult}
-              error={predictError}
-              health={health}
-              displaySettings={displaySettings}
-              onFileSelected={handleFileSelected}
-              onAnalyze={handleAnalyze}
-            />
-          )}
+        {activePage !== 'dashboard' && (
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+            {activePage === 'detection' && (
+              <DetectionPage
+                selectedFile={selectedFile}
+                previewUrl={previewUrl}
+                isAnalyzing={isAnalyzing}
+                steps={steps}
+                result={predictResult}
+                error={predictError}
+                health={health}
+                displaySettings={displaySettings}
+                onFileSelected={handleFileSelected}
+                onAnalyze={handleAnalyze}
+              />
+            )}
 
-          {activePage === 'dashboard' && (
-            <DashboardPage
-              stats={stats}
-              health={health}
-              loading={statsLoading}
-              error={statsError}
-              onRefresh={refreshAll}
-              onNavigate={setActivePage}
-            />
-          )}
+            {activePage === 'history' && (
+              <HistoryPage
+                items={historyItems}
+                classes={health?.classes ?? []}
+                loading={historyLoading}
+                error={historyError}
+                globalSearch={globalSearch}
+                selectedId={selectedHistoryId}
+                displaySettings={displaySettings}
+                onSelect={setSelectedHistoryId}
+                onRename={handleRenameHistory}
+                onDelete={handleDeleteHistory}
+              />
+            )}
 
-          {activePage === 'history' && (
-            <HistoryPage
-              items={historyItems}
-              classes={health?.classes ?? []}
-              loading={historyLoading}
-              error={historyError}
-              globalSearch={globalSearch}
-              selectedId={selectedHistoryId}
-              displaySettings={displaySettings}
-              onSelect={setSelectedHistoryId}
-              onRename={handleRenameHistory}
-              onDelete={handleDeleteHistory}
-            />
-          )}
+            {activePage === 'knowledge' && (
+              <KnowledgeBasePage
+                items={stats?.knowledge_base ?? []}
+                loading={statsLoading}
+                error={statsError}
+                globalSearch={globalSearch}
+              />
+            )}
 
-          {activePage === 'knowledge' && (
-            <KnowledgeBasePage
-              items={stats?.knowledge_base ?? []}
-              loading={statsLoading}
-              error={statsError}
-              globalSearch={globalSearch}
-            />
-          )}
+            {activePage === 'about' && <AboutPage />}
 
-          {activePage === 'about' && <AboutPage />}
+            {activePage === 'settings' && (
+              <SettingsPage
+                health={health}
+                healthLoading={healthLoading}
+                healthError={healthError}
+                displaySettings={displaySettings}
+                onUpdateDisplaySettings={setDisplaySettings}
+                onRefreshConnection={refreshAll}
+              />
+            )}
+          </div>
+        )}
+      </main>
 
-          {activePage === 'settings' && (
-            <SettingsPage
-              health={health}
-              healthLoading={healthLoading}
-              healthError={healthError}
-              displaySettings={displaySettings}
-              onUpdateDisplaySettings={setDisplaySettings}
-              onRefreshConnection={refreshAll}
-            />
-          )}
-        </main>
-      </div>
+      <Footer onNavigate={handleNavigate} health={health} />
     </div>
   );
 };

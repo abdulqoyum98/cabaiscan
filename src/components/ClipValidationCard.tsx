@@ -51,11 +51,13 @@ export const ClipValidationCard: React.FC<ClipValidationCardProps> = ({
   ];
 
   return (
-    <div className="bg-white border border-[#E0E8E2] rounded-2xl p-5 shadow-card">
+    <div className="bg-white border border-[#E2ECE5] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_rgba(21,91,56,0.06)]">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-[18px] h-[18px] text-[#168A4B]" />
-          <h2 className="text-[15px] font-bold text-[#17251D]">
+          <div className="w-8 h-8 rounded-full bg-[#E3F5EA] text-[#168A4B] flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-4 h-4" />
+          </div>
+          <h2 className="text-[16px] font-bold text-[#12231A]">
             Validasi Visual CLIP (Zero-Shot)
           </h2>
         </div>

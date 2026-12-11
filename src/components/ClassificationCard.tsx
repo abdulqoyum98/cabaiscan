@@ -25,9 +25,9 @@ export const ClassificationCard: React.FC<ClassificationCardProps> = ({
   error,
 }) => {
   return (
-    <div className="bg-white border border-[#E0E8E2] rounded-2xl p-5 shadow-card">
+    <div className="bg-white border border-[#E2ECE5] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_rgba(21,91,56,0.06)]">
       <div className="flex items-center justify-between gap-2 mb-4">
-        <h2 className="text-[15px] font-bold text-[#17251D]">Hasil Klasifikasi CNN</h2>
+        <h2 className="text-[16px] font-bold text-[#12231A]">Hasil Klasifikasi CNN</h2>
         {result?.cnn && (
           <StatusBadge
             variant={

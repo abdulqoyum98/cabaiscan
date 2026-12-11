@@ -42,17 +42,31 @@ export const KnowledgeBasePage: React.FC<KnowledgeBasePageProps> = ({
   }, [items, effectiveQuery, categoryFilter]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
+      {/* Page Intro Banner */}
+      <div className="rounded-[28px] bg-gradient-to-r from-[#EBF6EF] via-[#F4FBF6] to-[#E9F6EE] border border-[#D4ECDD] p-5 sm:p-6">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#C6E6D2] text-[#155B38] text-[11.5px] font-semibold mb-2">
+          <BookOpen className="w-3.5 h-3.5 text-[#168A4B]" />
+          <span>Referensi Dataset.csv</span>
+        </span>
+        <h1 className="text-xl sm:text-2xl font-extrabold text-[#12231A] tracking-tight">
+          Basis Pengetahuan Penyakit Daun Cabai
+        </h1>
+        <p className="text-xs sm:text-sm text-[#5F7066] mt-1">
+          Kumpulan penyebab, gejala, solusi pengobatan, rekomendasi obat, dan pencegahan tiap kategori daun
+        </p>
+      </div>
+
       {/* Search, Filter Pills & Header Bar */}
-      <div className="bg-white border border-[#E0E8E2] rounded-2xl p-4 shadow-card flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+      <div className="bg-white border border-[#E2ECE5] rounded-3xl p-4 shadow-card flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#78847D] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#78847D] absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={localSearch}
             onChange={(e) => setLocalSearch(e.target.value)}
             placeholder="Cari penyakit, penyebab, gejala, atau rekomendasi obat..."
-            className="w-full h-10 pl-10 pr-4 rounded-xl bg-[#F1F5F2] border border-[#E0E8E2] text-xs text-[#17251D] focus:bg-white focus:outline-none focus:border-[#168A4B] focus:ring-2 focus:ring-[#168A4B]/15 transition-all"
+            className="w-full h-10 pl-10 pr-4 rounded-full bg-[#F4FBF6] border border-[#DCEADF] text-xs text-[#17251D] focus:bg-white focus:outline-none focus:border-[#168A4B] focus:ring-2 focus:ring-[#168A4B]/15 transition-all"
           />
         </div>
 
@@ -68,10 +82,10 @@ export const KnowledgeBasePage: React.FC<KnowledgeBasePageProps> = ({
                 key={tab.key}
                 type="button"
                 onClick={() => setCategoryFilter(tab.key)}
-                className={`h-9 px-3.5 rounded-xl text-xs font-semibold transition-all ${
+                className={`h-9 px-4 rounded-full text-xs font-semibold transition-all ${
                   active
                     ? 'bg-[#168A4B] text-white shadow-sm'
-                    : 'bg-[#F1F5F2] text-[#78847D] hover:text-[#17251D] border border-[#E0E8E2]'
+                    : 'bg-[#F4FBF6] text-[#5F7066] hover:text-[#12231A] border border-[#DCEADF]'
                 }`}
               >
                 {tab.label}
@@ -111,7 +125,7 @@ export const KnowledgeBasePage: React.FC<KnowledgeBasePageProps> = ({
             return (
               <article
                 key={disease.id || disease.label}
-                className="bg-white border border-[#E0E8E2] rounded-2xl overflow-hidden shadow-card transition-all duration-200 hover:shadow-soft hover:border-[#C6E6D2]"
+                className="bg-white border border-[#E2ECE5] rounded-3xl overflow-hidden shadow-[0_10px_28px_rgba(21,91,56,0.06)] transition-all duration-200 hover:shadow-soft hover:border-[#C6E6D2]"
               >
                 <div
                   className={`h-1.5 w-full ${isHealthy ? 'bg-[#19A65A]' : 'bg-[#D92F35]/85'}`}

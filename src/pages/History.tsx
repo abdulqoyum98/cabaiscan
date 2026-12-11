@@ -144,7 +144,23 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
   }, [items]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
+      {/* Page Intro Banner */}
+      <div className="rounded-[28px] bg-gradient-to-r from-[#EBF6EF] via-[#F4FBF6] to-[#E9F6EE] border border-[#D4ECDD] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#C6E6D2] text-[#155B38] text-[11.5px] font-semibold mb-2">
+            <HistoryIcon className="w-3.5 h-3.5 text-[#168A4B]" />
+            <span>Arsip Pemindaian</span>
+          </span>
+          <h1 className="text-xl sm:text-2xl font-extrabold text-[#12231A] tracking-tight">
+            Riwayat Deteksi Daun Cabai
+          </h1>
+          <p className="text-xs sm:text-sm text-[#5F7066] mt-1">
+            Catatan hasil pemindaian, skor validasi CLIP, klasifikasi CNN, dan pengelolaan riwayat
+          </p>
+        </div>
+      </div>
+
       {/* Summary Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="bg-white border border-[#E0E8E2] rounded-2xl p-4 shadow-card flex items-center justify-between gap-3">
@@ -194,15 +210,15 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
       </div>
 
       {/* Filter Toolbar */}
-      <div className="bg-white border border-[#E0E8E2] rounded-2xl p-4 shadow-card flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div className="bg-white border border-[#E2ECE5] rounded-3xl p-4 shadow-card flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#78847D] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#78847D] absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={localQuery}
             onChange={(e) => setLocalQuery(e.target.value)}
             placeholder="Cari nama gambar atau kelas penyakit..."
-            className="w-full h-10 pl-10 pr-4 rounded-xl bg-[#F1F5F2] border border-[#E0E8E2] text-xs text-[#17251D] focus:bg-white focus:outline-none focus:border-[#168A4B]"
+            className="w-full h-10 pl-10 pr-4 rounded-full bg-[#F4FBF6] border border-[#DCEADF] text-xs text-[#17251D] focus:bg-white focus:outline-none focus:border-[#168A4B]"
           />
         </div>
 
@@ -210,7 +226,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
           <select
             value={classFilter}
             onChange={(e) => setClassFilter(e.target.value)}
-            className="h-10 px-3 rounded-xl bg-[#F1F5F2] border border-[#E0E8E2] text-xs font-medium text-[#17251D] focus:bg-white focus:outline-none focus:border-[#168A4B]"
+            className="h-10 px-4 rounded-full bg-[#F4FBF6] border border-[#DCEADF] text-xs font-semibold text-[#17251D] focus:bg-white focus:outline-none focus:border-[#168A4B]"
           >
             {classOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -222,7 +238,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-10 px-3 rounded-xl bg-[#F1F5F2] border border-[#E0E8E2] text-xs font-medium text-[#17251D] focus:bg-white focus:outline-none focus:border-[#168A4B]"
+            className="h-10 px-4 rounded-full bg-[#F4FBF6] border border-[#DCEADF] text-xs font-semibold text-[#17251D] focus:bg-white focus:outline-none focus:border-[#168A4B]"
           >
             <option value="Semua">Status: Semua</option>
             <option value="Valid">Status: Valid</option>
@@ -239,7 +255,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
       )}
 
       {/* History Table */}
-      <div className="bg-white border border-[#E0E8E2] rounded-2xl shadow-card overflow-hidden">
+      <div className="bg-white border border-[#E2ECE5] rounded-3xl shadow-[0_10px_30px_rgba(21,91,56,0.06)] overflow-hidden">
         <div className="px-5 py-3.5 border-b border-[#E0E8E2] flex items-center justify-between text-xs text-[#78847D]">
           <span>
             Menampilkan <b className="text-[#17251D]">{filteredItems.length}</b> dari{' '}

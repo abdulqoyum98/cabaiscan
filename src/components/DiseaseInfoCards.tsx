@@ -80,12 +80,12 @@ export const DiseaseInfoCards: React.FC<DiseaseInfoCardsProps> = ({
   const headingTitle = diseaseInfo?.label || diseaseTitle || 'Menunggu Hasil Deteksi';
 
   return (
-    <section className="space-y-3.5">
+    <section className="rounded-[32px] bg-[#EBF6EF] border border-[#D7ECDF] p-5 sm:p-7 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-[16px] sm:text-[17px] font-bold text-[#17251D]">
+        <h2 className="text-[17px] sm:text-[19px] font-extrabold text-[#12231A]">
           Analisis Penyakit — {headingTitle}
         </h2>
-        <span className="text-xs font-medium text-[#78847D] bg-white border border-[#E0E8E2] px-3 py-1 rounded-full">
+        <span className="text-xs font-semibold text-[#155B38] bg-white border border-[#C6E6D2] px-3.5 py-1 rounded-full">
           Sumber: Basis Pengetahuan Dataset.csv
         </span>
       </div>

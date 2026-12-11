@@ -36,28 +36,28 @@ function getInitials(fullName: string): string {
 export const AboutPage: React.FC = () => {
   return (
     <div className="space-y-6">
-      {/* 1. Kartu Hero / Judul Proyek */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#155B38] via-[#166E43] to-[#19A65A] p-6 sm:p-7 text-white shadow-soft">
+      {/* 1. Kartu Hero / Judul Proyek (Soft botanical theme matching reference) */}
+      <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#EBF6EF] via-[#F4FBF6] to-[#E3F5EA] border border-[#D4ECDD] p-6 sm:p-8 shadow-card">
         <div
-          className="pointer-events-none absolute -right-12 -top-12 w-52 h-52 rounded-full bg-white/10 blur-2xl"
+          className="pointer-events-none absolute -right-12 -top-12 w-52 h-52 rounded-full bg-[#19A65A]/15 blur-2xl"
           aria-hidden="true"
         />
         <div className="relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-[#E9F6EE] border border-white/25 backdrop-blur-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#86EFAC]" />
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-white text-[#155B38] border border-[#C6E6D2]">
+              <Sparkles className="w-3.5 h-3.5 text-[#168A4B]" />
               <span>Tentang Proyek</span>
             </span>
-            <span className="text-xs font-semibold text-[#E9F6EE] bg-white/10 border border-white/20 px-3 py-1 rounded-full">
+            <span className="text-xs font-semibold text-[#155B38] bg-white/90 border border-[#C6E6D2] px-3.5 py-1 rounded-full">
               CabaiScan AI System
             </span>
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug text-white">
+          <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight leading-snug text-[#12231A]">
             Deteksi Penyakit Daun Cabai - CNN - CLIP Zero-Shot
-          </h2>
+          </h1>
 
-          <p className="mt-3 text-xs sm:text-sm text-[#DCF2E4] leading-relaxed max-w-4xl">
+          <p className="mt-3 text-xs sm:text-sm text-[#5F7066] leading-relaxed max-w-4xl">
             CabaiScan adalah aplikasi web deteksi penyakit daun cabai berbasis kecerdasan buatan yang
             menggabungkan validasi visual dan klasifikasi citra secara otomatis. Alur kerja sistem
             dimulai dari unggah foto daun, validasi gambar menggunakan CLIP Zero-Shot untuk memastikan
@@ -66,7 +66,7 @@ export const AboutPage: React.FC = () => {
           </p>
 
           {/* Ringkasan Pipeline 4 Tahap */}
-          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {[
               { step: '1', text: 'Unggah Foto Daun' },
               { step: '2', text: 'Validasi CLIP Zero-Shot' },
@@ -75,15 +75,15 @@ export const AboutPage: React.FC = () => {
             ].map((item, idx) => (
               <div
                 key={item.step}
-                className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2.5 flex items-center justify-between gap-2"
+                className="rounded-2xl bg-white border border-[#DCEADF] px-3.5 py-3 flex items-center justify-between gap-2 shadow-sm"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-6 h-6 rounded-full bg-white text-[#155B38] text-xs font-extrabold flex items-center justify-center shrink-0">
+                  <span className="w-7 h-7 rounded-full bg-[#168A4B] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
                     {item.step}
                   </span>
-                  <span className="text-xs font-semibold text-white truncate">{item.text}</span>
+                  <span className="text-xs font-bold text-[#12231A] truncate">{item.text}</span>
                 </div>
-                {idx < 3 && <ArrowRight className="w-3.5 h-3.5 text-[#86EFAC] hidden lg:block shrink-0" />}
+                {idx < 3 && <ArrowRight className="w-3.5 h-3.5 text-[#168A4B] hidden lg:block shrink-0" />}
               </div>
             ))}
           </div>

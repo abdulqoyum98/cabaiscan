@@ -1,4 +1,5 @@
 import React from 'react';
+import { Leaf } from 'lucide-react';
 import { UploadCard } from '../components/UploadCard';
 import { DetectionProgress } from '../components/DetectionProgress';
 import { ClassificationCard } from '../components/ClassificationCard';
@@ -38,9 +39,31 @@ export const DetectionPage: React.FC<DetectionPageProps> = ({
 }) => {
   return (
     <div className="space-y-6">
+      {/* Page Intro Banner (matches reference soft-mint & pill style) */}
+      <div className="rounded-[28px] bg-gradient-to-r from-[#EBF6EF] via-[#F4FBF6] to-[#E9F6EE] border border-[#D4ECDD] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#C6E6D2] text-[#155B38] text-[11.5px] font-semibold mb-2">
+            <Leaf className="w-3.5 h-3.5 text-[#168A4B]" />
+            <span>Diagnosis AI · CLIP Zero-Shot + MobileNetV2</span>
+          </span>
+          <h1 className="text-xl sm:text-2xl font-extrabold text-[#12231A] tracking-tight">
+            Deteksi Penyakit Daun Cabai
+          </h1>
+          <p className="text-xs sm:text-sm text-[#5F7066] mt-1">
+            Unggah foto daun &rarr; validasi CLIP &rarr; klasifikasi CNN &rarr; rekomendasi penanganan
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0 text-xs">
+          <span className="px-3 py-1.5 rounded-full bg-white border border-[#D4ECDD] font-semibold text-[#155B38]">
+            JPG / PNG / WEBP &bull; Maks 10 MB
+          </span>
+        </div>
+      </div>
+
       {/* Main 40% / 60% Two-Column Detection Area */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Left Column (~40% -> 5 of 12 cols on lg, exact 40/60 on xl via custom grid or 5/7) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left Column (~40%) */}
         <div className="lg:col-span-5">
           <UploadCard
             selectedFile={selectedFile}
@@ -52,7 +75,7 @@ export const DetectionPage: React.FC<DetectionPageProps> = ({
           />
         </div>
 
-        {/* Right Column (~60% -> 7 of 12 cols) */}
+        {/* Right Column (~60%) */}
         <div className="lg:col-span-7 space-y-5">
           <DetectionProgress steps={steps} />
 

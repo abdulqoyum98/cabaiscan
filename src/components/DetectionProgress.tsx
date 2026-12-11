@@ -26,7 +26,7 @@ const STATUS_TEXT: Record<StepStatus, string> = {
 
 export const DetectionProgress: React.FC<DetectionProgressProps> = ({ steps }) => {
   return (
-    <div className="bg-white border border-[#E0E8E2] rounded-2xl p-4 sm:p-5 shadow-card">
+    <div className="bg-white border border-[#E2ECE5] rounded-3xl p-4 sm:p-5 shadow-[0_10px_30px_rgba(21,91,56,0.06)]">
       <div className="overflow-x-auto pb-1">
         <div className="min-w-[520px] flex items-start justify-between">
           {STEP_META.map((step, idx) => {
@@ -36,16 +36,16 @@ export const DetectionProgress: React.FC<DetectionProgressProps> = ({ steps }) =
 
             const circleClass =
               status === 'done'
-                ? 'bg-[#19A65A] text-white border-[#19A65A]'
+                ? 'bg-[#19A65A] text-white border-[#19A65A] shadow-sm'
                 : status === 'processing'
-                  ? 'bg-[#E9F6EE] text-[#168A4B] border-[#168A4B] ring-4 ring-[#168A4B]/15'
+                  ? 'bg-[#E3F5EA] text-[#168A4B] border-[#168A4B] ring-4 ring-[#168A4B]/15'
                   : status === 'failed'
                     ? 'bg-[#D92F35] text-white border-[#D92F35]'
-                    : 'bg-[#F1F5F2] text-[#78847D] border-[#E0E8E2]';
+                    : 'bg-[#F4FBF6] text-[#78847D] border-[#DCEADF]';
 
             const statusColor =
               status === 'done'
-                ? 'text-[#168A4B]'
+                ? 'text-[#168A4B] font-semibold'
                 : status === 'processing'
                   ? 'text-[#168A4B] font-semibold'
                   : status === 'failed'
@@ -59,13 +59,13 @@ export const DetectionProgress: React.FC<DetectionProgressProps> = ({ steps }) =
                   : 'bg-[#19A65A]'
                 : status === 'failed'
                   ? 'bg-[#F8C6C8]'
-                  : 'bg-[#E0E8E2]';
+                  : 'bg-[#E2ECE5]';
 
             return (
               <React.Fragment key={step.key}>
                 <div className="flex flex-col items-center text-center w-28 shrink-0">
                   <div
-                    className={`w-9 h-9 rounded-full border-2 flex items-center justify-center transition-all ${circleClass}`}
+                    className={`w-10 h-10 rounded-full border-2 flex items-center justify-center transition-all ${circleClass}`}
                   >
                     {status === 'done' ? (
                       <Check className="w-4 h-4 stroke-[2.5]" />
@@ -77,7 +77,7 @@ export const DetectionProgress: React.FC<DetectionProgressProps> = ({ steps }) =
                       step.icon
                     )}
                   </div>
-                  <div className="mt-2 text-xs font-semibold text-[#17251D] leading-tight">
+                  <div className="mt-2 text-xs font-bold text-[#12231A] leading-tight">
                     {step.label}
                   </div>
                   <div className={`mt-0.5 text-[11px] ${statusColor}`}>
@@ -86,7 +86,7 @@ export const DetectionProgress: React.FC<DetectionProgressProps> = ({ steps }) =
                 </div>
 
                 {idx < STEP_META.length - 1 && (
-                  <div className="flex-1 pt-[17px] px-1">
+                  <div className="flex-1 pt-[19px] px-1">
                     <div className={`h-[2px] w-full rounded-full transition-colors ${lineClass}`} />
                   </div>
                 )}
