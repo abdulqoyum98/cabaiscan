@@ -1,11 +1,15 @@
 import React, { useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   Check,
+  CheckCircle2,
   Eye,
+  History as HistoryIcon,
   Pencil,
   Search,
   Trash2,
   X,
+  XCircle,
 } from 'lucide-react';
 import { ClassificationCard } from '../components/ClassificationCard';
 import { ClipValidationCard } from '../components/ClipValidationCard';
@@ -132,8 +136,63 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
     }
   };
 
+  const summary = useMemo(() => {
+    const validCount = items.filter((i) => i.status === 'ok').length;
+    const reviewCount = items.filter((i) => i.status === 'ragu').length;
+    const rejectedCount = items.filter((i) => i.status === 'ditolak').length;
+    return { total: items.length, validCount, reviewCount, rejectedCount };
+  }, [items]);
+
   return (
     <div className="space-y-5">
+      {/* Summary Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="bg-white border border-[#E0E8E2] rounded-2xl p-4 shadow-card flex items-center justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-semibold text-[#78847D]">Total Pindai</p>
+            <p className="text-xl font-extrabold text-[#17251D] mt-0.5 tabular-nums">
+              {summary.total}
+            </p>
+          </div>
+          <div className="w-9 h-9 rounded-xl bg-[#E9F6EE] text-[#168A4B] flex items-center justify-center shrink-0">
+            <HistoryIcon className="w-4 h-4" />
+          </div>
+        </div>
+        <div className="bg-white border border-[#E0E8E2] rounded-2xl p-4 shadow-card flex items-center justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-semibold text-[#78847D]">Tervalidasi</p>
+            <p className="text-xl font-extrabold text-[#168A4B] mt-0.5 tabular-nums">
+              {summary.validCount}
+            </p>
+          </div>
+          <div className="w-9 h-9 rounded-xl bg-[#E9F6EE] text-[#19A65A] flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-4 h-4" />
+          </div>
+        </div>
+        <div className="bg-white border border-[#E0E8E2] rounded-2xl p-4 shadow-card flex items-center justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-semibold text-[#78847D]">Perlu Pemeriksaan</p>
+            <p className="text-xl font-extrabold text-[#B45309] mt-0.5 tabular-nums">
+              {summary.reviewCount}
+            </p>
+          </div>
+          <div className="w-9 h-9 rounded-xl bg-[#FEF6E6] text-[#D97706] flex items-center justify-center shrink-0">
+            <AlertTriangle className="w-4 h-4" />
+          </div>
+        </div>
+        <div className="bg-white border border-[#E0E8E2] rounded-2xl p-4 shadow-card flex items-center justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-semibold text-[#78847D]">Ditolak CLIP</p>
+            <p className="text-xl font-extrabold text-[#D92F35] mt-0.5 tabular-nums">
+              {summary.rejectedCount}
+            </p>
+          </div>
+          <div className="w-9 h-9 rounded-xl bg-[#FDECEC] text-[#D92F35] flex items-center justify-center shrink-0">
+            <XCircle className="w-4 h-4" />
+          </div>
+        </div>
+      </div>
+
       {/* Filter Toolbar */}
       <div className="bg-white border border-[#E0E8E2] rounded-2xl p-4 shadow-card flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div className="relative flex-1">

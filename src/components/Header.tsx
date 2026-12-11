@@ -16,28 +16,28 @@ interface HeaderProps {
 
 const PAGE_TITLES: Record<PageKey, { title: string; subtitle: string }> = {
   dashboard: {
-    title: 'Dashboard Ringkasan',
-    subtitle: 'Statistik dataset, aktivitas deteksi, dan status model AI CabaiScan',
+    title: 'Dashboard',
+    subtitle: '',
   },
   detection: {
     title: 'Deteksi Penyakit Daun Cabai',
-    subtitle: 'Unggah foto daun → validasi CLIP → klasifikasi CNN → rekomendasi penanganan',
+    subtitle: '',
   },
   history: {
     title: 'Riwayat Deteksi',
-    subtitle: 'Catatan pemindaian gambar daun cabai beserta skor validasi dan diagnosis',
+    subtitle: '',
   },
   knowledge: {
     title: 'Basis Pengetahuan Penyakit',
-    subtitle: 'Referensi penyebab, gejala, pengobatan, dan pencegahan dari Dataset.csv',
+    subtitle: '',
   },
   about: {
     title: 'About',
-    subtitle: 'Informasi proyek Deteksi Penyakit Daun Cabai dan profil anggota kelompok',
+    subtitle: '',
   },
   settings: {
     title: 'Pengaturan Sistem',
-    subtitle: 'Konfigurasi koneksi backend Google Colab, status model, dan preferensi tampilan',
+    subtitle: '',
   },
 };
 
@@ -63,8 +63,8 @@ export const Header: React.FC<HeaderProps> = ({
       history: historyHidden
         ? []
         : historyItems
-            .filter((item) => `${item.nama} ${item.hasil}`.toLowerCase().includes(q))
-            .slice(0, 4),
+          .filter((item) => `${item.nama} ${item.hasil}`.toLowerCase().includes(q))
+          .slice(0, 4),
       diseases: knowledgeBase
         .filter((d) =>
           `${d.label} ${d.penyebab} ${d.gejala}`.toLowerCase().includes(q),
@@ -77,7 +77,7 @@ export const Header: React.FC<HeaderProps> = ({
     quickResults.history.length > 0 || quickResults.diseases.length > 0;
 
   return (
-    <header className="sticky top-0 z-30 h-[72px] bg-white border-b border-[#E0E8E2] px-4 sm:px-6 flex items-center justify-between gap-4 shrink-0">
+    <header className="sticky top-0 z-30 h-[72px] bg-white/95 backdrop-blur-sm border-b border-[#E0E8E2] px-4 sm:px-6 flex items-center justify-between gap-4 shrink-0">
       {/* Left: Hamburger + Page Title */}
       <div className="flex items-center gap-3 min-w-0">
         <button
@@ -93,8 +93,13 @@ export const Header: React.FC<HeaderProps> = ({
             <h1 className="text-[17px] sm:text-[19px] font-bold text-[#17251D] truncate leading-tight">
               {meta.title}
             </h1>
-            {!health && (
-              <span className="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FDECEC] text-[#D92F35] text-[11px] font-semibold border border-[#F8C6C8]">
+            {health ? (
+              <span className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E9F6EE] text-[#155B38] text-[11px] font-semibold border border-[#C6E6D2]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#19A65A] animate-pulse" />
+                Model Aktif
+              </span>
+            ) : (
+              <span className="hidden xl:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FDECEC] text-[#D92F35] text-[11px] font-semibold border border-[#F8C6C8]">
                 <WifiOff className="w-3 h-3" />
                 Backend Terputus
               </span>

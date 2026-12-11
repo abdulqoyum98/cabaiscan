@@ -67,7 +67,7 @@ export const ClipValidationCard: React.FC<ClipValidationCardProps> = ({
         {metrics.map((m) => (
           <div
             key={m.label}
-            className="rounded-xl bg-[#F1F5F2]/80 border border-[#E0E8E2] px-3.5 py-3"
+            className="rounded-xl bg-[#F1F5F2]/80 border border-[#E0E8E2] px-3.5 py-3 transition-colors hover:border-[#C6E6D2] hover:bg-[#E9F6EE]/40"
           >
             <div className="text-[11px] font-medium text-[#78847D]">{m.label}</div>
             <div className="mt-1 text-lg font-bold text-[#17251D] tabular-nums">{m.value}</div>

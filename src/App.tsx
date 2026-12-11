@@ -34,7 +34,7 @@ const INITIAL_STEPS: DetectionStepsState = {
 };
 
 export const App: React.FC = () => {
-  const [activePage, setActivePage] = useState<PageKey>('detection');
+  const [activePage, setActivePage] = useState<PageKey>('dashboard');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [globalSearch, setGlobalSearch] = useState('');
 
@@ -263,7 +263,7 @@ export const App: React.FC = () => {
           onSelectHistoryItem={(item) => setSelectedHistoryId(item.id)}
         />
 
-        <main className="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto">
+        <main key={activePage} className="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto animate-page-enter">
           {activePage === 'detection' && (
             <DetectionPage
               selectedFile={selectedFile}

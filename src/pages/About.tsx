@@ -1,5 +1,5 @@
 import React from 'react';
-import { Cpu, Layers, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, Cpu, Layers, Sparkles, Users } from 'lucide-react';
 
 export interface GroupMember {
   name: string;
@@ -37,47 +37,56 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* 1. Kartu Hero / Judul Proyek */}
-      <section className="bg-white border border-[#E0E8E2] rounded-2xl p-6 shadow-card">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E9F6EE] text-[#155B38] border border-[#C6E6D2]">
-            <Sparkles className="w-3.5 h-3.5 text-[#168A4B]" />
-            <span>Tentang Proyek</span>
-          </span>
-          <span className="text-xs font-medium text-[#78847D] bg-[#F1F5F2] border border-[#E0E8E2] px-3 py-1 rounded-full">
-            CabaiScan AI System
-          </span>
-        </div>
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#155B38] via-[#166E43] to-[#19A65A] p-6 sm:p-7 text-white shadow-soft">
+        <div
+          className="pointer-events-none absolute -right-12 -top-12 w-52 h-52 rounded-full bg-white/10 blur-2xl"
+          aria-hidden="true"
+        />
+        <div className="relative z-10">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-[#E9F6EE] border border-white/25 backdrop-blur-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#86EFAC]" />
+              <span>Tentang Proyek</span>
+            </span>
+            <span className="text-xs font-semibold text-[#E9F6EE] bg-white/10 border border-white/20 px-3 py-1 rounded-full">
+              CabaiScan AI System
+            </span>
+          </div>
 
-        <h2 className="text-xl sm:text-2xl font-bold text-[#17251D] tracking-tight leading-snug">
-          Deteksi Penyakit Daun Cabai - CNN - CLIP Zero-Shot
-        </h2>
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug text-white">
+            Deteksi Penyakit Daun Cabai - CNN - CLIP Zero-Shot
+          </h2>
 
-        <p className="mt-3 text-sm text-[#4A5A50] leading-relaxed max-w-4xl">
-          CabaiScan adalah aplikasi web deteksi penyakit daun cabai berbasis kecerdasan buatan yang
-          menggabungkan validasi visual dan klasifikasi citra secara otomatis. Alur kerja sistem
-          dimulai dari unggah foto daun, validasi gambar menggunakan CLIP Zero-Shot untuk memastikan
-          objek adalah daun cabai, klasifikasi kondisi menggunakan CNN MobileNetV2, hingga
-          penyajian rekomendasi penanganan dari basis pengetahuan <code>Dataset.csv</code>.
-        </p>
+          <p className="mt-3 text-xs sm:text-sm text-[#DCF2E4] leading-relaxed max-w-4xl">
+            CabaiScan adalah aplikasi web deteksi penyakit daun cabai berbasis kecerdasan buatan yang
+            menggabungkan validasi visual dan klasifikasi citra secara otomatis. Alur kerja sistem
+            dimulai dari unggah foto daun, validasi gambar menggunakan CLIP Zero-Shot untuk memastikan
+            objek adalah daun cabai, klasifikasi kondisi menggunakan CNN MobileNetV2, hingga
+            penyajian rekomendasi penanganan dari basis pengetahuan <code>Dataset.csv</code>.
+          </p>
 
-        {/* Ringkasan Pipeline 4 Tahap */}
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {[
-            { step: '1', text: 'Unggah Foto Daun' },
-            { step: '2', text: 'Validasi CLIP Zero-Shot' },
-            { step: '3', text: 'Klasifikasi CNN MobileNetV2' },
-            { step: '4', text: 'Rekomendasi Penanganan' },
-          ].map((item) => (
-            <div
-              key={item.step}
-              className="rounded-xl bg-[#F1F5F2]/80 border border-[#E0E8E2] px-3.5 py-2.5 flex items-center gap-2.5"
-            >
-              <span className="w-6 h-6 rounded-full bg-[#19A65A] text-white text-xs font-bold flex items-center justify-center shrink-0">
-                {item.step}
-              </span>
-              <span className="text-xs font-semibold text-[#17251D]">{item.text}</span>
-            </div>
-          ))}
+          {/* Ringkasan Pipeline 4 Tahap */}
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              { step: '1', text: 'Unggah Foto Daun' },
+              { step: '2', text: 'Validasi CLIP Zero-Shot' },
+              { step: '3', text: 'Klasifikasi CNN MobileNetV2' },
+              { step: '4', text: 'Rekomendasi Penanganan' },
+            ].map((item, idx) => (
+              <div
+                key={item.step}
+                className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2.5 flex items-center justify-between gap-2"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="w-6 h-6 rounded-full bg-white text-[#155B38] text-xs font-extrabold flex items-center justify-center shrink-0">
+                    {item.step}
+                  </span>
+                  <span className="text-xs font-semibold text-white truncate">{item.text}</span>
+                </div>
+                {idx < 3 && <ArrowRight className="w-3.5 h-3.5 text-[#86EFAC] hidden lg:block shrink-0" />}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -97,10 +106,10 @@ export const AboutPage: React.FC = () => {
           {GROUP_MEMBERS.map((member) => (
             <div
               key={member.npm}
-              className="bg-white border border-[#E0E8E2] rounded-2xl p-5 shadow-card flex items-center justify-between gap-4 transition-all hover:shadow-soft"
+              className="group bg-white border border-[#E0E8E2] rounded-2xl p-5 shadow-card flex items-center justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-soft hover:border-[#C6E6D2]"
             >
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-12 h-12 rounded-full bg-[#E9F6EE] border border-[#C6E6D2] text-[#155B38] font-bold text-sm flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#E9F6EE] to-[#CBEAD7] border border-[#BEE5CE] text-[#155B38] font-extrabold text-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                   {getInitials(member.name)}
                 </div>
                 <div className="min-w-0">
@@ -138,7 +147,7 @@ export const AboutPage: React.FC = () => {
           {TECHNOLOGIES.map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#E9F6EE] text-[#155B38] border border-[#C6E6D2]"
+              className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#E9F6EE] text-[#155B38] border border-[#C6E6D2]"
             >
               {tech}
             </span>

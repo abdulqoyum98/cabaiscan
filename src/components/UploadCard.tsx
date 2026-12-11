@@ -213,7 +213,7 @@ export const UploadCard: React.FC<UploadCardProps> = ({
             type="button"
             onClick={onAnalyze}
             disabled={!selectedFile || isAnalyzing}
-            className="h-11 px-4 rounded-xl bg-[#168A4B] hover:bg-[#155B38] text-white font-semibold text-[13.5px] inline-flex items-center justify-center gap-2 shadow-sm transition-colors disabled:bg-[#A6CBB4] disabled:cursor-not-allowed"
+            className="h-11 px-4 rounded-xl bg-gradient-to-r from-[#168A4B] to-[#19A65A] hover:from-[#155B38] hover:to-[#168A4B] text-white font-semibold text-[13.5px] inline-flex items-center justify-center gap-2 shadow-sm hover:shadow transition-all disabled:from-[#A6CBB4] disabled:to-[#A6CBB4] disabled:cursor-not-allowed"
           >
             {isAnalyzing ? (
               <>
@@ -232,22 +232,27 @@ export const UploadCard: React.FC<UploadCardProps> = ({
 
       {/* Photography Tips Card (mirrors subtle bottom-left helper card from reference layout) */}
       <div className="bg-white border border-[#E0E8E2] rounded-2xl p-4 shadow-card">
-        <div className="flex items-center gap-2 mb-2">
-          <div className="w-7 h-7 rounded-lg bg-[#E9F6EE] text-[#168A4B] flex items-center justify-center shrink-0">
-            <Lightbulb className="w-4 h-4" />
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-lg bg-[#E9F6EE] text-[#168A4B] flex items-center justify-center shrink-0">
+              <Lightbulb className="w-4 h-4" />
+            </div>
+            <h3 className="text-[13px] font-bold text-[#17251D]">Tips Foto Daun Cabai</h3>
           </div>
-          <h3 className="text-[13px] font-bold text-[#17251D]">Tips Foto Daun Cabai</h3>
+          <span className="text-[10.5px] font-semibold text-[#168A4B] bg-[#E9F6EE] px-2 py-0.5 rounded-full">
+            Akurasi Optimal
+          </span>
         </div>
-        <ul className="space-y-1.5 text-xs text-[#78847D] leading-relaxed">
-          <li className="flex items-start gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#78847D]">
+          <div className="rounded-xl bg-[#F1F5F2]/80 border border-[#E0E8E2] px-3 py-2 flex items-start gap-2">
             <Camera className="w-3.5 h-3.5 text-[#19A65A] shrink-0 mt-0.5" />
-            <span>Fokus pada satu helai daun cabai yang jelas dan tidak buram.</span>
-          </li>
-          <li className="flex items-start gap-2">
+            <span>Fokus pada 1 helai daun cabai yang jelas dan tidak buram.</span>
+          </div>
+          <div className="rounded-xl bg-[#F1F5F2]/80 border border-[#E0E8E2] px-3 py-2 flex items-start gap-2">
             <Camera className="w-3.5 h-3.5 text-[#19A65A] shrink-0 mt-0.5" />
-            <span>Gunakan pencahayaan cukup dengan latar sederhana agar lolos validasi CLIP.</span>
-          </li>
-        </ul>
+            <span>Cahaya cukup dengan latar sederhana agar lolos CLIP.</span>
+          </div>
+        </div>
       </div>
     </div>
   );

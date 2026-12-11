@@ -134,7 +134,7 @@ export const DiseaseInfoCards: React.FC<DiseaseInfoCardsProps> = ({
           {CARD_CONFIG.map((cfg) => (
             <article
               key={cfg.key}
-              className="bg-white border border-[#E0E8E2] rounded-[14px] p-4 sm:p-5 shadow-card flex flex-col"
+              className="bg-white border border-[#E0E8E2] rounded-[14px] p-4 sm:p-5 shadow-card flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-soft hover:border-[#C6E6D2]"
             >
               <div
                 className={`w-10 h-10 rounded-full flex items-center justify-center mb-3 ${cfg.pastelBg} ${cfg.iconColor}`}

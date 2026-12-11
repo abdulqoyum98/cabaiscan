@@ -126,7 +126,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span className="inline-flex items-center gap-1.5 font-medium shrink-0">
               <span
                 className={`w-2 h-2 rounded-full ${
-                  cnnActive ? 'bg-[#4ADE80]' : 'bg-[#F87171]'
+                  cnnActive ? 'bg-[#4ADE80] shadow-[0_0_8px_rgba(74,222,128,0.8)]' : 'bg-[#F87171]'
                 }`}
               />
               <span className={cnnActive ? 'text-[#86EFAC]' : 'text-[#FCA5A5]'}>
@@ -140,7 +140,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span className="inline-flex items-center gap-1.5 font-medium shrink-0">
               <span
                 className={`w-2 h-2 rounded-full ${
-                  clipActive ? 'bg-[#4ADE80]' : 'bg-[#F87171]'
+                  clipActive ? 'bg-[#4ADE80] shadow-[0_0_8px_rgba(74,222,128,0.8)]' : 'bg-[#F87171]'
                 }`}
               />
               <span className={clipActive ? 'text-[#86EFAC]' : 'text-[#FCA5A5]'}>
@@ -154,7 +154,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span className="inline-flex items-center gap-1.5 font-medium shrink-0">
               <span
                 className={`w-2 h-2 rounded-full ${
-                  csvActive ? 'bg-[#4ADE80]' : 'bg-[#F87171]'
+                  csvActive ? 'bg-[#4ADE80] shadow-[0_0_8px_rgba(74,222,128,0.8)]' : 'bg-[#F87171]'
                 }`}
               />
               <span className={csvActive ? 'text-[#86EFAC]' : 'text-[#FCA5A5]'}>
