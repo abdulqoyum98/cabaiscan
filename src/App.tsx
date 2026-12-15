@@ -279,7 +279,6 @@ export const App: React.FC = () => {
                 result={predictResult}
                 error={predictError}
                 health={health}
-                displaySettings={displaySettings}
                 onFileSelected={handleFileSelected}
                 onAnalyze={handleAnalyze}
               />

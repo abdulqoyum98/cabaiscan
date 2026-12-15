@@ -12,7 +12,6 @@ import {
   XCircle,
 } from 'lucide-react';
 import { ClassificationCard } from '../components/ClassificationCard';
-import { ClipValidationCard } from '../components/ClipValidationCard';
 import { DiseaseInfoCards } from '../components/DiseaseInfoCards';
 import { StatusBadge } from '../components/StatusBadge';
 import type { DisplaySettings, HistoryItem, PredictResponse } from '../types';
@@ -485,10 +484,6 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
 
             <div className="lg:col-span-8 space-y-5">
               <ClassificationCard result={selectedAsPredict} isAnalyzing={false} error={null} />
-              <ClipValidationCard
-                clip={selectedItem.clip_data}
-                lowConfidence={selectedItem.status === 'ragu'}
-              />
             </div>
           </div>
 

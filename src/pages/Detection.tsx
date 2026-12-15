@@ -3,11 +3,9 @@ import { Leaf } from 'lucide-react';
 import { UploadCard } from '../components/UploadCard';
 import { DetectionProgress } from '../components/DetectionProgress';
 import { ClassificationCard } from '../components/ClassificationCard';
-import { ClipValidationCard } from '../components/ClipValidationCard';
 import { DiseaseInfoCards } from '../components/DiseaseInfoCards';
 import type {
   DetectionStepsState,
-  DisplaySettings,
   HealthResponse,
   PredictResponse,
 } from '../types';
@@ -20,7 +18,6 @@ interface DetectionPageProps {
   result: PredictResponse | null;
   error: string | null;
   health: HealthResponse | null;
-  displaySettings: DisplaySettings;
   onFileSelected: (file: File) => void;
   onAnalyze: () => void;
 }
@@ -33,7 +30,6 @@ export const DetectionPage: React.FC<DetectionPageProps> = ({
   result,
   error,
   health,
-  displaySettings,
   onFileSelected,
   onAnalyze,
 }) => {
@@ -84,14 +80,6 @@ export const DetectionPage: React.FC<DetectionPageProps> = ({
             isAnalyzing={isAnalyzing}
             error={error}
           />
-
-          {displaySettings.showClipDetails && (
-            <ClipValidationCard
-              clip={result?.clip ?? null}
-              lowConfidence={Boolean(result?.cnn?.low_confidence)}
-              defaultThresholds={health?.thresholds ?? null}
-            />
-          )}
         </div>
       </div>
 
