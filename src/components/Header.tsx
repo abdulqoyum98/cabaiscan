@@ -103,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
               Cabai<span className="text-[#168A4B]">Scan</span>
             </div>
             <div className="text-[10.5px] font-medium text-[#5F7066]">
-              Deteksi Penyakit Cabai
+              Deteksi Penyakit Daun Cabai
             </div>
           </div>
         </button>
